@@ -198,3 +198,85 @@ Ab `path` ki value `/contact` hogi, chahe URL mein query string bhi ho.
 Routing is the process of handling client requests based on their URLs. 
 In Node.js, we can use `req.url` and conditional statements like `if-else` 
 or `switch-case` to handle different routes.
+
+# 03. FS Module (File System)
+
+## Short Notes (Quick Revision)
+
+Node.js mein `fs` module se files aur folders ke saath kaam karte hain.
+
+```js
+const fs = require("fs");
+```
+
+## 1. Create / Overwrite a File
+
+```js
+fs.writeFile("a.txt", "Hello", (err) => {});
+```
+
+## 2. Add Text at the End
+
+```js
+fs.appendFile("a.txt", " World", (err) => {});
+```
+
+## 3. Read a File
+
+```js
+fs.readFile("a.txt", "utf-8", (err, data) => {});
+```
+
+## 4. Delete a File (Permanent)
+
+```js
+fs.unlink("a.txt", (err) => {});
+```
+
+## 5. Rename a File
+
+```js
+fs.rename("a.txt", "b.txt", (err) => {});
+```
+
+## 6. Make a Folder
+
+```js
+fs.mkdir("notes", (err) => {});
+// { recursive: true } = folder already exists hone par bhi error nahi aayega
+```
+
+## 7. List Files in a Folder
+
+```js
+fs.readdir("notes", (err, files) => {});
+// files = array of names
+```
+
+## Error Check
+
+Har callback ke andar sabse pehle error check karte hain:
+
+```js
+if (err) return console.log(err.message);
+```
+
+## Sync vs Async
+
+- `writeFileSync()` — blocks, next line wait karti hai.
+- `writeFile()` — non-blocking, callback later run hota hai.
+- `fs/promises` — `await` aur `try...catch` ke saath use hota hai.
+
+## Path
+
+```js
+const path = require("path");
+
+path.join(__dirname, "a.txt");
+// current JS file ke next to file ka path
+```
+
+## Common Errors
+
+- `ENOENT` — File ya folder nahi mila.
+- `EEXIST` — File ya folder already exists.
